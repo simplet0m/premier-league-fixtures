@@ -6,13 +6,9 @@ export default defineConfig({
     server: {
         proxy: {
             '/api': {
-                target: 'https://v3.football.api-sports.io',
+                target: 'http://127.0.0.1:3000',
                 changeOrigin: true,
-                secure: true,
-                rewrite: (path) => path.replace(/^\/api/, '')
             }
         }
     }
 })
-
-
