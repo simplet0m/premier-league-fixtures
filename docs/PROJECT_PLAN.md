@@ -39,6 +39,19 @@ Work will be delivered and reviewed in small, testable stages:
 
 No real football provider integration is included in this milestone; it must wait until licensing and commercial permissions are sufficiently understood.
 
+### Milestone 1 acceptance criteria
+
+Milestone 1 is complete when all of the following conditions are met:
+
+1. **Project setup:** Frontend and backend applications run independently using documented commands.
+2. **Backend:** Express starts successfully, validates configuration, provides a health endpoint and handles errors correctly.
+3. **Database:** PostgreSQL connects successfully and the database can be created using repeatable migrations.
+4. **Data flow:** The backend retrieves mock football data through a provider-independent internal data model.
+5. **Frontend integration:** React retrieves and displays data through the backend API.
+6. **Verification:** Automated tests, linting and production builds pass. Setup and running instructions are documented.
+
+All six criteria must be satisfied before Milestone 1 can be accepted.
+
 ## Working principles and completion
 
 - The user is the product owner and makes architectural decisions. AI agents must not make significant architectural decisions without approval.
