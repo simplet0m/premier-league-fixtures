@@ -1,6 +1,6 @@
 # Premier League Application – Project Status
 
-**Last updated:** 30 November 2026
+**Last updated:** 4 December 2026
 
 **Current milestone:** 1 – Project foundation
 
@@ -18,10 +18,10 @@ The approved milestone acceptance criteria are recorded in `PROJECT_PLAN.md`.
 |---|---|
 | Project decisions and documentation | Mostly complete |
 | Repository preparation | Nearly complete |
-| Backend foundation | Implemented; automated verification outstanding |
+| Backend foundation | Implemented; automated verification in progress |
 | PostgreSQL foundation | Not started |
 | Frontend/backend integration | In progress |
-| Automated testing and verification | Outstanding |
+| Automated testing and verification | In progress |
 
 ## 3. Completed work
 
@@ -34,6 +34,9 @@ The approved milestone acceptance criteria are recorded in `PROJECT_PLAN.md`.
 - Added environment configuration example and Git ignore rules.
 - Agreed and documented Milestone 1 acceptance criteria.
 - Established ChatGPT project instructions and GitHub read access.
+- Approved the testing architecture: Node.js built-in test runner, strict assertions and native fetch for backend tests; Node.js test runner for database integration; Vitest and React Testing Library for frontend tests; and Playwright for end-to-end tests. Future additional dependencies require separate product owner approval.
+- Added `backend/test/app.test.js` with an HTTP integration test for `GET /api/health`, checking HTTP 200 and the expected JSON response. The test uses a dynamically allocated port, waits for server readiness and performs asynchronous cleanup with try/finally.
+- Added the backend npm test script without installing additional dependencies.
 
 ## 4. Verification record
 
@@ -49,10 +52,16 @@ Previously verified through development sessions:
 
 These are historical verification results and must be repeated where appropriate before milestone acceptance.
 
+Verified on 4 December 2026:
+
+- The initial backend test run passed (1 passed, 0 failed); a deliberately incorrect assertion failed as expected (0 passed, 1 failed), and the restored assertion passed (1 passed, 0 failed).
+- `npm test --workspace=backend` passed (1 passed, 0 failed).
+- The staged implementation was reviewed and approved, then committed and pushed on `master` as `af01a56` (`Add backend integration test and npm test script`); the working tree was clean following the push.
+
 ## 5. Outstanding work and technical debt
 
-- Agree automated testing tools and strategy.
-- Implement backend automated tests.
+- Extend backend automated tests to cover unknown routes (HTTP 404), malformed JSON (HTTP 400), valid and invalid environment configuration, and unexpected server errors (HTTP 500).
+- Introduce reusable backend test setup and teardown when justified.
 - Establish backend ESLint configuration.
 - Extend root lint command to cover both workspaces.
 - Improve client-facing error messages.
@@ -75,9 +84,7 @@ No known blocker currently prevents continued foundation development.
 
 ## 7. Next development task
 
-Agree the automated testing strategy.
-
-Evaluate Vitest and the Node.js built-in test runner before selecting a framework. Agree any additional testing dependencies before installation.
+Extend backend integration testing to verify unknown route handling (HTTP 404).
 
 ## 8. Status maintenance
 
