@@ -1,6 +1,7 @@
 # Premier League Application – Software Architecture
 
-**Version:** 0.1 – Initial architecture  
+
+**Version:** 0.2 – Development environment and testing architecture
 **Status:** Proposed  
 **Repository:** premier-league-fixtures
 
@@ -23,6 +24,19 @@ The frontend and backend will be separate applications with clearly defined resp
 | Version control | Git + GitHub | Source control and collaboration |
 
 These technologies and the npm-workspaces repository approach are agreed. Other detailed implementation choices remain subject to product owner approval where significant.
+
+### 2.1 Development environment
+
+The agreed Windows development environment uses NVM for Windows to manage Node.js installations.
+
+- The pinned development version is Node.js 26.13.1, recorded in `.nvmrc`.
+- The root `package.json` declares a supported Node.js version range of `>=26.13.1 <27`.
+- npm 11.20.0 is the currently verified local version, rather than an enforced package requirement.
+- Standalone Node.js installations should not coexist with the NVM-managed installation on the Windows development machine.
+- WebStorm and its integrated terminal should use the same NVM-managed Node.js installation.
+- AI agents should verify their execution environment against the project's declared Node.js requirements before running development or verification commands.
+
+Development environment setup and verification instructions are maintained in the root `README.md`.
 
 ## 3. Illustrative repository structure — not an approved implementation specification
 
@@ -141,6 +155,27 @@ A milestone is complete only when its deliverable works, agreed tests pass, chan
 - Development and production environments must be separated.
 - Deployment architecture will be decided at a later stage.
 
+### 11.1 Approved testing architecture
+
+The following testing approach has been approved:
+
+| Testing area | Technology |
+|---|---|
+| Backend automated tests | Node.js built-in test runner |
+| Backend assertions | Node.js strict assertions |
+| Backend HTTP integration tests | Native fetch |
+| Database integration tests | Node.js built-in test runner |
+| Frontend component tests | Vitest and React Testing Library |
+| End-to-end tests | Playwright |
+
+Backend HTTP integration tests use dynamically allocated server ports and appropriate asynchronous server lifecycle management.
+
+The backend testing foundation has been implemented. Database integration, frontend component testing and end-to-end testing remain outstanding.
+
+Approval of the testing architecture does not constitute approval to install additional dependencies. Dependency installation requires separate product owner approval.
+
+Current implementation progress and verification results are maintained in `PROJECT_STATUS.md`.
+
 ## 12. Outstanding decisions requiring product owner approval
 
 The following remain open:
@@ -152,5 +187,5 @@ The following remain open:
 - API design and specification.
 - Prediction methodology and evaluation approach.
 - Whether Python is justified; any introduction requires approval.
-- Supported Node.js version, migration tooling, initial schema, testing tools, and deployment approach.
+- Database migration tooling and initial database schema.
 - Production deployment strategy.
