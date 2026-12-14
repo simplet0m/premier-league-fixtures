@@ -87,11 +87,18 @@ No acceptance criterion has been reclassified without product owner approval.
   - Vitest and React Testing Library for frontend tests.
   - Playwright for end-to-end tests.
 - Future additional dependencies require separate product owner approval.
-- Added `backend/test/app.test.js` with an HTTP integration test for `GET /api/health`, checking HTTP 200 and the expected JSON response.
-- The committed test uses a dynamically allocated port, waits for server readiness and performs asynchronous cleanup with try/finally.
-- Added the backend npm test script without installing additional dependencies.
+- Added `backend/test/app.test.js` and the backend npm test script without installing additional dependencies.
+- Established shared test setup and teardown using `beforeEach()` and `afterEach()`.
+- Implemented dynamic port allocation, local network binding, asynchronous server readiness handling and asynchronous server cleanup.
+- Implemented integration tests for the health endpoint and unknown API routes.
+- Both integration tests verify HTTP status codes, JSON content-type headers and response bodies.
+- Completed the deliberate failing-test exercise and restored the correct HTTP 200 assertion.
+- Reviewed and approved the completed integration test implementation.
+- Verified that both integration tests passed and the test process exited successfully.
+- Committed and pushed the completed testing changes as `e3b9abd` (`Improve backend integration test coverage and lifecycle`).
+- Independently verified the published commit and test implementation through GitHub.
 
-An ongoing local testing exercise introduces shared test setup and teardown and an additional HTTP 404 integration test. These changes have not yet been approved or committed.
+The backend integration testing exercise is complete. No application code or dependency changes were required.
 
 ### Development environment
 
@@ -378,6 +385,43 @@ The security remediation was committed and pushed as `d10a6f5`.
 
 Zero reported vulnerabilities represents the audit result at the time of verification and does not guarantee the absence of all security vulnerabilities.
 
+### Backend integration testing completion – 14 December 2026
+
+Following the approved completion of the backend integration testing exercise:
+
+| Verification | Result |
+|---|---|
+| GET `/api/health` returns HTTP 200 | Passed |
+| GET unknown route returns HTTP 404 | Passed |
+| HTTP status assertions | Passed |
+| JSON content-type assertions | Passed |
+| JSON response body assertions | Passed |
+| Tests executed | 2 |
+| Tests passed | 2 |
+| Tests failed | 0 |
+| Test execution duration | 362.5266 ms |
+| Process exit code | 0 |
+| Git whitespace verification | Passed |
+| Code review | Approved |
+| GitHub publication | Verified |
+| Working tree following push | Clean |
+
+Verification command:
+
+`npm test --workspace=backend`
+
+The deliberately incorrect HTTP 201 assertion was restored to HTTP 200. A content-type assertion was added to the health endpoint test for consistency with the unknown-route test.
+
+The shared test setup and teardown were reviewed and retained.
+
+The completed implementation was committed and pushed as `e3b9abd`.
+
+Only `backend/test/app.test.js` was changed.
+
+The current integration tests use shared variables and assume sequential test execution. Concurrent execution would require reconsideration of test isolation.
+
+These results establish that both existing integration tests pass. They do not establish complete backend test coverage.
+
 ### Verification limitations
 
 - A clean installation using `npm ci` has not yet been verified under the current development environment.
@@ -404,12 +448,13 @@ The previously reported critical `cross-spawn` vulnerability and the two extrane
 
 ### Backend testing
 
-- Complete the current backend testing exercise.
-- Restore the correct HTTP 200 assertion.
-- Review the shared test setup and teardown.
-- Review the additional HTTP 404 integration test.
-- Verify both integration tests before committing the changes.
-- Extend automated tests to cover malformed JSON, valid and invalid environment configuration, and unexpected server errors.
+- Extend automated tests to cover valid and invalid environment configuration.
+- Implement automated verification of malformed JSON handling.
+- Implement automated verification of unexpected server errors.
+- Review test isolation requirements before introducing concurrent test execution.
+- Reassess backend test coverage against the approved Milestone 1 acceptance criteria.
+
+The initial backend integration testing exercise has been completed, verified and published in commit `e3b9abd`. Both existing integration tests pass.
 
 ### Backend foundation
 
@@ -456,7 +501,7 @@ Any permanent change to the weekly review procedure requires product owner appro
 | Risk or issue | Current assessment |
 |---|---|
 | Critical `cross-spawn` vulnerability | Resolved in commit `d10a6f5`; subsequent audits reported zero vulnerabilities |
-| Backend working-tree test failure | Known deliberate assertion; exercise remains incomplete |
+| Backend automated test coverage | Both existing tests pass; additional configuration and error-handling coverage remains outstanding |
 | Clean dependency installation | Not verified |
 | Extraneous installed packages | Removed during approved dependency remediation |
 | npm installation-script warnings | SWC and esbuild permissions require separate assessment |
@@ -479,11 +524,15 @@ Installation-script warnings and clean dependency installation verification rema
 
 ### Testing
 
-The backend working-tree test suite is not currently passing in full because of an intentionally incorrect assertion in the ongoing testing exercise.
+The previously reported backend test failure has been resolved through completion of the deliberate failing-test exercise.
 
-Manual verification confirmed that the health endpoint itself returns HTTP 200.
+Both existing backend integration tests passed on 14 December 2026, with a process exit code of 0.
 
-The testing exercise must be completed and verified before its changes are committed.
+The completed implementation was reviewed, committed and published to GitHub as `e3b9abd`.
+
+Automated testing of environment configuration, malformed JSON handling and unexpected server errors remains outstanding.
+
+The broader Milestone 1 testing and verification acceptance criterion remains partially satisfied.
 
 ### AI agent availability and restrictions
 
@@ -515,35 +564,28 @@ However, outstanding testing, reproducibility and backend foundation requirement
 
 ## 7. Next development task
 
-The next development task is to complete the backend integration testing exercise.
+The next development task is dependency installation and reproducibility.
 
-The dependency security remediation has been completed, verified, committed and published to GitHub.
+The dependency security remediation and backend integration testing exercise have both been completed, verified, committed and published to GitHub.
 
-The existing backend test modifications remain uncommitted and must be reviewed and verified independently.
+The next task will establish whether the project can be installed reliably from its approved dependency lockfile using the documented development environment.
 
 ### Approved development priorities
 
-1. **Complete the backend integration testing exercise**
-   - Restore the correct HTTP 200 assertion.
-   - Review shared test setup and teardown.
-   - Review the additional HTTP 404 test.
-   - Verify both tests.
-   - Commit the approved testing changes separately.
-
-2. **Dependency installation and reproducibility**
+1. **Dependency installation and reproducibility**
    - Review the outstanding npm installation-script warnings.
    - Agree a controlled clean installation procedure.
    - Verify installation and the relevant project checks.
    - Confirm that the installed dependency tree remains consistent with the approved lockfile.
 
-3. **Strengthen the backend foundation**
+2. **Strengthen the backend foundation**
    - Improve error handling and associated automated tests.
    - Extend configuration validation testing.
    - Establish backend linting.
    - Review environment configuration consistency, logging, server lifecycle and security hardening.
    - Address each issue through a separately agreed development task.
 
-4. **Prepare for PostgreSQL integration**
+3. **Prepare for PostgreSQL integration**
    - Reassess backend foundation readiness.
    - Review PostgreSQL client and migration tooling options.
    - Agree the database integration architecture before implementation.
