@@ -1,16 +1,24 @@
 # Premier League Application – Project Status
 
-**Last updated:** 9 December 2026
+**Last updated:** 14 December 2026
 
 **Current milestone:** 1 – Project foundation
 
 **Status:** In progress
+
+**Overall project health:** AMBER
+
+**Latest weekly review:** 13 December 2026
+
+**Latest runtime verification:** 14 December 2026
 
 ## 1. Current objective
 
 Deliver a working React application communicating with our Node.js/Express backend and PostgreSQL database, using a mock football data provider.
 
 The approved milestone acceptance criteria are recorded in `PROJECT_PLAN.md`.
+
+Development continues incrementally, with significant architectural decisions, dependency changes and implementation priorities requiring product owner approval.
 
 ## 2. Delivery progress
 
@@ -20,10 +28,46 @@ The approved milestone acceptance criteria are recorded in `PROJECT_PLAN.md`.
 | Repository preparation | Nearly complete |
 | Backend foundation | Implemented; automated verification in progress |
 | PostgreSQL foundation | Not started |
-| Frontend/backend integration | In progress |
+| Frontend/backend integration | Development proxy verified; football data integration outstanding |
 | Automated testing and verification | In progress |
 
+### Milestone 1 acceptance criteria
+
+| Acceptance criterion | Status |
+|---|---|
+| Project setup | Partially satisfied |
+| Backend foundation | Partially satisfied |
+| PostgreSQL connectivity and migrations | Not started |
+| Provider-independent mock football data flow | Not started |
+| Frontend football data integration through the backend API | Not started |
+| Automated testing, linting, builds and setup documentation | Partially satisfied |
+
+Current approved assessment:
+
+- Fully satisfied: 0 of 6.
+- Partially satisfied: 3 of 6.
+- Not started: 3 of 6.
+
+Independent frontend and backend startup has now been verified. The project setup criterion should be reassessed against its complete acceptance requirements during a subsequent milestone assessment.
+
+No acceptance criterion has been reclassified without product owner approval.
+
+### Overall delivery roadmap
+
+| Milestone | Status |
+|---|---|
+| 1. Project foundation | In progress |
+| 2. Historical Premier League database | Not started |
+| 3. Football information application | Not started |
+| 4. Basic prediction engine | Not started |
+| 5. Prediction integration | Not started |
+| 6. Prediction performance and evaluation | Not started |
+| 7. Advanced analytics | Not started |
+| 8. Commercial launch | Not started |
+
 ## 3. Completed work
+
+### Project and application foundation
 
 - Established separate frontend and backend npm workspaces.
 - Configured React, JavaScript and Vite.
@@ -34,42 +78,91 @@ The approved milestone acceptance criteria are recorded in `PROJECT_PLAN.md`.
 - Added environment configuration example and Git ignore rules.
 - Agreed and documented Milestone 1 acceptance criteria.
 - Established ChatGPT project instructions and GitHub read access.
-- Approved the testing architecture: Node.js built-in test runner, strict assertions and native fetch for backend tests; Node.js test runner for database integration; Vitest and React Testing Library for frontend tests; and Playwright for end-to-end tests. Future additional dependencies require separate product owner approval.
-- Added `backend/test/app.test.js` with an HTTP integration test for `GET /api/health`, checking HTTP 200 and the expected JSON response. The test uses a dynamically allocated port, waits for server readiness and performs asynchronous cleanup with try/finally.
+
+### Testing foundation
+
+- Approved the testing architecture:
+  - Node.js built-in test runner, strict assertions and native fetch for backend tests.
+  - Node.js test runner for database integration tests.
+  - Vitest and React Testing Library for frontend tests.
+  - Playwright for end-to-end tests.
+- Future additional dependencies require separate product owner approval.
+- Added `backend/test/app.test.js` with an HTTP integration test for `GET /api/health`, checking HTTP 200 and the expected JSON response.
+- The committed test uses a dynamically allocated port, waits for server readiness and performs asynchronous cleanup with try/finally.
 - Added the backend npm test script without installing additional dependencies.
-- Established a documented weekly technical review process, including independent technical review, product owner review and historical review records.
-- Recovered and preserved the original 29 November 2026 technical review and recorded the 6 December 2026 review. The review history was committed and pushed as `2cba0f6` (`Establish weekly technical review history`).
+
+An ongoing local testing exercise introduces shared test setup and teardown and an additional HTTP 404 integration test. These changes have not yet been approved or committed.
+
+### Development environment
+
 - Investigated competing standalone and NVM-managed Node.js installations on the Windows development machine.
-- Migrated the Windows development environment to NVM for Windows 1.2.2, using Node.js 26.13.1 and npm 11.20.0.
+- Migrated the Windows development environment to NVM for Windows 1.2.2.
+- Established Node.js 26.13.1 and npm 11.20.0 as the current development runtime and package manager.
 - Removed the competing standalone Node.js installation and verified Node.js and npm command resolution.
 - Verified that WebStorm and its integrated terminal use the NVM-managed Node.js installation.
 - Preserved the original global npm package directories without reinstalling or modifying those packages.
+
+### Documentation and project governance
+
+- Established a documented weekly technical review process, including independent technical review, product owner review and historical review records.
+- Recovered and preserved the original 29 November 2026 technical review and recorded the 6 December 2026 review.
+- Committed and pushed the initial review history as `2cba0f6` (`Establish weekly technical review history`).
 - Replaced the original Vite README template with project-specific development environment, installation, configuration, execution and verification instructions.
 - Updated the software architecture document to record the approved Node.js development environment and testing architecture.
+- Committed and pushed the development environment documentation update as `e8cab60` (`Document development environment and update project status`).
+
+### AI agent collaboration
+
+- Established access to Codex through the ChatGPT account in WebStorm.
+- Verified that Codex can perform read-only inspection of the project source and documentation.
+- Identified restrictions affecting Git and Node.js execution within the Codex sandbox.
+- Established a temporary hybrid review approach combining Codex static inspection with manual runtime verification performed by the product owner.
+- Completed the independent static inspection and manual verification for the 13 December 2026 weekly review.
+
+The hybrid approach was approved for this review. It does not permanently replace the existing documented review procedure.
+
+### Latest weekly review
+
+- Completed the project management review for 13 December 2026.
+- Completed independent static inspection using Codex.
+- Completed manual runtime verification on 14 December 2026.
+- Assessed the findings and agreed development priorities with the product owner.
+- Recorded the approved review in `docs/reviews/2026-12-13.md`.
+- Updated the historical review index.
+- Committed and pushed both review documents as `7a147fa` (`Record weekly project review for 2026-12-13`).
+
+The review recording commit contained documentation changes only. The existing local backend test modifications were preserved.
 
 ## 4. Verification record
+
+### Earlier development verification
 
 Previously verified through development sessions:
 
 - Frontend linting passed.
 - Frontend production build passed.
-- npm audit reported zero vulnerabilities.
+- npm audit reported zero vulnerabilities at the time of verification.
 - Backend health endpoint responded successfully.
 - Invalid port configuration was rejected.
 - Malformed JSON returned HTTP 400.
 - Vite development proxy successfully forwarded the health request.
 
-Verified on 4 December 2026:
+These historical results do not establish the current security or verification status.
 
-- The initial backend test run passed (1 passed, 0 failed); a deliberately incorrect assertion failed as expected (0 passed, 1 failed), and the restored assertion passed (1 passed, 0 failed).
+### Backend testing – 4 December 2026
+
+- The initial backend test run passed (1 passed, 0 failed).
+- A deliberately incorrect assertion failed as expected (0 passed, 1 failed).
+- The restored assertion passed (1 passed, 0 failed).
 - `npm test --workspace=backend` passed (1 passed, 0 failed).
-- The staged implementation was reviewed and approved, then committed and pushed on `master` as `af01a56` (`Add backend integration test and npm test script`); the working tree was clean following the push.
+- The staged implementation was reviewed and approved, then committed and pushed on `master` as `af01a56` (`Add backend integration test and npm test script`).
+- The working tree was clean following the push.
 
 ### Technical review – 6 December 2026
 
 The independent technical review identified outstanding testing, dependency security, environment configuration and documentation issues.
 
-The review also reported a Node.js runtime mismatch: the agent used Node.js 24.22.1 rather than the project's required development version.
+The review also reported a Node.js runtime mismatch: the AI agent used Node.js 24.22.1 rather than the project's required development version.
 
 The full findings are recorded in [the 6 December technical review](reviews/2026-12-06.md).
 
@@ -87,69 +180,322 @@ Following the migration to NVM for Windows:
 - Backend automated tests reproduced the known working-tree result: one passed and one failed.
 - The unknown-route test passed, confirming HTTP 404 handling.
 - The health endpoint test failed because its deliberately incorrect assertion expected HTTP 201 instead of HTTP 200.
-- Git verification confirmed that the environment migration introduced no unexpected tracked file changes. The existing uncommitted backend test modifications were preserved.
+- Git verification confirmed that the environment migration introduced no unexpected tracked file changes.
+- The existing uncommitted backend test modifications were preserved.
 - No project dependencies were installed or updated during the environment migration.
 
-The local development environment migration is complete. The separate AI agent runtime discrepancy remains unresolved.
+The local development environment migration is complete.
 
 A clean dependency installation using npm 11.20.0 and the functionality of the previously installed global npm packages have not yet been verified.
 
-These are historical verification results and must be repeated where appropriate before milestone acceptance.
+### Weekly technical review – 13 December 2026
 
+The third weekly technical review combined independent Codex static inspection with manual runtime verification on 14 December 2026.
 
+The review was assessed and approved by the product owner.
+
+The full findings, supporting evidence, limitations and approved priorities are recorded in [the 13 December technical review](reviews/2026-12-13.md).
+
+Overall assessment: AMBER.
+
+### Manual runtime verification – 14 December 2026
+
+#### Development environment
+
+| Check | Result |
+|---|---|
+| Node.js version | 26.13.1 |
+| npm version | 11.20.0 |
+| Active NVM version | Node.js 26.13.1 |
+| Node.js executable | `C:\nvm4w\nodejs\node.exe` |
+| Runtime consistency | Passed |
+
+The local development environment is consistent with the project's documented Node.js requirements.
+
+#### Repository verification
+
+- Review baseline: `cbed0f5`.
+- Reviewed committed revision: `e8cab60`.
+- Two documentation commits were introduced between these revisions.
+- Six documentation files changed, with 651 insertions and 80 deletions.
+- No committed application or dependency changes were introduced between the review baseline and reviewed revision.
+- The only pre-existing tracked working-tree modification was `backend/test/app.test.js`.
+- Manual verification introduced no unexpected tracked application changes.
+
+The subsequent weekly review recording commit was `7a147fa`.
+
+#### Dependency security
+
+| Check | Result |
+|---|---|
+| `npm audit` | 1 critical vulnerability |
+| `npm audit --omit=dev` | 0 reported vulnerabilities |
+| `npm explain cross-spawn` | Development dependency path confirmed |
+| `npm ls cross-spawn` | Installed version 7.0.6 |
+| `npm ls --depth=0` | Two extraneous packages identified |
+
+The affected dependency is `cross-spawn` version 7.0.6, introduced through the frontend ESLint development dependency tree.
+
+The audit identified three Windows command or argument injection advisories:
+
+- GHSA-ghv9-86vm-4v8m.
+- GHSA-m6qr-m48x-3xhh.
+- GHSA-w3gc-668g-rf8f.
+
+The reviewed advisories indicate that version 7.1.1 or later is required to address all three reported issues.
+
+The following extraneous installed packages were identified:
+
+- `@types/node` version 24.10.4.
+- `undici-types` version 7.16.0.
+
+Their origin has not been established.
+
+No dependency remediation, package installation or package manager upgrade was performed during the review.
+
+#### Automated backend testing
+
+Command:
+
+`npm test --workspace=backend`
+
+| Test | Result |
+|---|---|
+| GET `/api/health` returns HTTP 200 | Failed due to deliberate HTTP 201 assertion |
+| GET unknown route returns HTTP 404 | Passed |
+
+- Tests executed: 2.
+- Passed: 1.
+- Failed: 1.
+- Exit code: 1.
+
+The health endpoint returned the correct HTTP 200 response. The failure was caused by the intentionally incorrect test expectation.
+
+The backend working-tree test suite must not be recorded as passing until the assertion has been restored and both tests have been successfully verified.
+
+#### Frontend linting and production build
+
+| Command | Result | Exit code |
+|---|---|---|
+| `npm run lint` | Passed | 0 |
+| `npm run build` | Passed | 0 |
+
+The production build used Vite 7.3.8 and transformed 34 modules.
+
+The root lint command currently covers the frontend workspace only.
+
+#### Application startup and HTTP verification
+
+| Check | Result |
+|---|---|
+| Independent backend startup | Passed |
+| Independent frontend startup | Passed |
+| Direct backend health request | HTTP 200 |
+| Health request through Vite proxy | HTTP 200 |
+| Unknown backend route | HTTP 404 |
+| Malformed JSON request | HTTP 400 |
+| Invalid nonnumeric port configuration | Rejected; exit code 1 |
+
+Additional observations:
+
+- The backend health response contained the expected JSON.
+- The Vite development proxy successfully forwarded the health request.
+- The unknown-route response contained the expected JSON error message.
+- Malformed JSON returned the correct HTTP 400 status but the misleading message `Internal server error`.
+- The malformed JSON error was logged on the server without exposing the stack trace to the HTTP client.
+- The backend exposed the `X-Powered-By: Express` response header.
+- Invalid nonnumeric port configuration prevented backend startup.
+
+Successful proxy verification does not establish that the React application retrieves football data from the backend.
+
+#### AI agent execution environment
+
+Codex read-only source inspection was successful.
+
+However:
+
+- Git commands were blocked by repository ownership checks.
+- Codex executed under a separate Windows sandbox account.
+- Access to the NVM-managed Node.js executable and npm command was denied.
+- Node.js and npm runtime verification could not be completed within the sandbox.
+- No Git security exceptions, permission changes or sandbox bypasses were authorised.
+
+Manual runtime verification was used instead.
+
+The precise mechanism responsible for the executable access restrictions remains unconfirmed.
+
+### Verification limitations
+
+- A clean installation using `npm ci` has not yet been verified under the current development environment.
+- The functionality of previously installed global npm packages remains unverified.
+- Backend linting has not yet been established.
+- Frontend automated tests have not yet been implemented.
+- Database connectivity and migrations have not yet been implemented.
+- Automated coverage of configuration validation, malformed JSON and unexpected server errors remains outstanding.
+- The separate AI agent execution environment has not been fully resolved.
+
+Verification results must be repeated where appropriate before milestone acceptance.
 
 ## 5. Outstanding work and technical debt
 
-- Extend backend automated tests to cover unknown routes (HTTP 404), malformed JSON (HTTP 400), valid and invalid environment configuration, and unexpected server errors (HTTP 500).
-- Introduce reusable backend test setup and teardown when justified.
-- Establish backend ESLint configuration.
-- Extend root lint command to cover both workspaces.
-- Improve client-facing error messages.
-- Review consistency between backend port configuration and development proxy.
-- Establish PostgreSQL connectivity and migrations.
-- Implement provider-independent internal data model and mock provider.
-- Integrate frontend football data retrieval with the backend.
-- Implement frontend and integration tests.
-- Review existing frontend fixture rendering and error handling.
-- Verify the documented developer setup instructions through a clean environment installation.
-- Reconcile outstanding documentation with agreed decisions.
-- Investigate the critical dependency vulnerability involving `cross-spawn` reported during the 6 December technical review. Confirm the current audit results and assess the dependency path and remediation options before making changes.
-- Complete the current backend testing exercise, restore the correct HTTP 200 assertion, review the shared test setup and teardown, and verify both integration tests before committing.
-- Investigate the AI agent's Node.js runtime discrepancy when agent access becomes available.
+### Dependency security and reproducibility
+
+- Assess the smallest appropriate remediation for the confirmed critical `cross-spawn` vulnerability.
+- Obtain product owner approval before changing dependencies.
+- Verify the dependency changes, security audit and regression checks following remediation.
+- Investigate the two extraneous installed packages.
 - Verify a clean dependency installation using npm 11.20.0.
+- Verify the documented developer setup instructions through a controlled clean installation.
+
+### Backend testing
+
+- Complete the current backend testing exercise.
+- Restore the correct HTTP 200 assertion.
+- Review the shared test setup and teardown.
+- Review the additional HTTP 404 integration test.
+- Verify both integration tests before committing the changes.
+- Extend automated tests to cover malformed JSON, valid and invalid environment configuration, and unexpected server errors.
+
+### Backend foundation
+
+- Improve client-facing error messages, particularly the misleading HTTP 400 response.
+- Review error status handling and validation.
+- Establish backend ESLint configuration.
+- Extend the root lint command to cover both workspaces.
 - Clarify and standardise environment file location and loading behaviour.
-- Explicitly verify the frontend lint exit code during the next verification run.
+- Review consistency between backend port configuration and the development proxy.
+- Review server startup error handling and graceful shutdown.
+- Review logging requirements and security hardening.
+- Consider removing the `X-Powered-By: Express` response header.
+
+### Database and football data
+
+- Assess PostgreSQL client and migration tooling options.
+- Establish PostgreSQL connectivity and repeatable migrations.
+- Implement a provider-independent internal football data model.
+- Implement a mock football data provider.
+- Define and implement the first football data API contract.
+- Integrate frontend football data retrieval with the backend.
+
+### Frontend foundation
+
+- Review the existing fixture date field inconsistency.
+- Review fixture retrieval error handling.
+- Review the fixture list heading and its relationship to the displayed mock fixture dates.
+- Establish frontend automated testing.
+- Implement appropriate integration and end-to-end tests.
+
+The frontend observations originate from static inspection and require appropriate verification before implementation.
+
+### Documentation and development tooling
+
+- Reconcile outstanding documentation with approved development environment and testing decisions.
+- Review remaining proposed-status labels where decisions have subsequently been approved.
+- Investigate the AI agent runtime discrepancy and Codex sandbox restrictions.
+- Consider whether the documented weekly review procedure should support alternative agents and hybrid verification.
+
+Any permanent change to the weekly review procedure requires product owner approval.
 
 ## 6. Risks and blockers
+
+| Risk or issue | Current assessment |
+|---|---|
+| Critical `cross-spawn` vulnerability | Confirmed; high-priority remediation required |
+| Backend working-tree test failure | Known deliberate assertion; exercise remains incomplete |
+| Clean dependency installation | Not verified |
+| Extraneous installed packages | Confirmed; origin unknown |
+| Backend error handling | Misleading HTTP 400 response confirmed |
+| Backend linting | Not implemented |
+| AI agent execution environment | Restricted; manual verification available |
+| Football data licensing | Unresolved; real provider integration prohibited |
+
+### Dependency security
+
+The previously reported critical dependency vulnerability has been confirmed by the latest manual audit.
+
+The affected dependency is within the development dependency tree. The production-only audit reported zero vulnerabilities.
+
+This does not eliminate development-environment security risks or establish that the application is free from all security vulnerabilities.
+
+Remediation is the next approved development priority.
+
+### Testing
+
+The backend working-tree test suite is not currently passing in full because of an intentionally incorrect assertion in the ongoing testing exercise.
+
+Manual verification confirmed that the health endpoint itself returns HTTP 200.
+
+The testing exercise must be completed and verified before its changes are committed.
+
+### AI agent availability and restrictions
+
+JetBrains AI usage limitations have affected access to the previously used agents.
+
+Codex provides an alternative for read-only source inspection, but its current sandbox restrictions prevent complete independent runtime verification.
+
+Manual development and verification can continue.
+
+No relaxation of repository ownership checks, Windows permissions or sandbox restrictions has been approved.
+
+### Commercial data licensing
 
 Football data licensing, historical retention, commercial redistribution, derived-data permissions and branding rights remain unresolved.
 
 Real football provider integration is excluded from Milestone 1.
 
-The critical dependency vulnerability reported during the 6 December technical review requires investigation. Its current status, practical impact and appropriate remediation have not yet been established.
+No real football data provider may be integrated until the necessary permissions have been sufficiently established and approved.
 
-The backend working-tree test suite is not currently passing in full because of an intentionally incorrect assertion in the ongoing testing exercise.
+### Overall assessment
 
-The AI agent runtime discrepancy remains unresolved. Local Windows and WebStorm runtime verification has been completed, but verification within the agent's execution environment remains outstanding.
+Project health remains AMBER.
 
-AI agent availability is temporarily limited by the current JetBrains AI usage allowance. Manual development and verification can continue.
+No known blocker prevents continued foundation development using mock data.
 
-No known blocker currently prevents continued foundation development.
+However, dependency security, testing and reproducibility issues require attention before Milestone 1 can be accepted.
 
 ## 7. Next development task
 
-The next development task, following completion of the current documentation update, is to investigate the dependency vulnerability reported during the 6 December technical review.
+The next development task is to assess and agree the appropriate remediation for the confirmed critical `cross-spawn` vulnerability.
 
-The proposed sequence of subsequent tasks is:
+The vulnerability investigation and dependency path verification have already been completed as part of the latest weekly review.
 
-1. Investigate the dependency vulnerability and agree an appropriate remediation.
-2. Complete the current backend integration testing exercise.
-3. Improve backend error handling and associated automated tests.
-4. Establish backend ESLint configuration.
-5. Review environment configuration consistency.
-6. Reassess readiness to begin PostgreSQL integration.
+The next step is to assess the proposed dependency changes before authorising implementation.
 
-Each task will be reviewed and verified independently. Significant implementation decisions and dependency changes require product owner approval.
+### Approved development priorities
+
+1. **Dependency security remediation**
+   - Assess the smallest appropriate dependency update.
+   - Review the proposed changes.
+   - Obtain explicit approval before implementation.
+   - Verify the security audit and regression checks following remediation.
+
+2. **Complete the backend integration testing exercise**
+   - Restore the correct HTTP 200 assertion.
+   - Review shared test setup and teardown.
+   - Review the additional HTTP 404 test.
+   - Verify both tests.
+   - Commit the approved testing changes separately.
+
+3. **Dependency installation and reproducibility**
+   - Investigate extraneous installed packages.
+   - Agree a controlled clean installation procedure.
+   - Verify installation and the relevant project checks.
+
+4. **Strengthen the backend foundation**
+   - Improve error handling and associated automated tests.
+   - Extend configuration validation testing.
+   - Establish backend linting.
+   - Review environment configuration consistency, logging, server lifecycle and security hardening.
+   - Address each issue through a separately agreed development task.
+
+5. **Prepare for PostgreSQL integration**
+   - Reassess backend foundation readiness.
+   - Review PostgreSQL client and migration tooling options.
+   - Agree the database integration architecture before implementation.
+
+These priorities establish the order of development work. They do not constitute approval to install dependencies, modify application code or introduce new technologies.
+
+Each task will be reviewed and verified independently.
 
 ## 8. Status maintenance
 
@@ -157,6 +503,18 @@ Update this document following significant verified development progress and wee
 
 Record completed work only when supported by evidence.
 
-Significant architectural decisions require product owner approval.
+Distinguish historical verification results from current verification results.
+
+Distinguish committed implementation from uncommitted development exercises.
+
+Distinguish static inspection findings from runtime verification.
+
+Significant architectural decisions, dependency changes and implementation priorities require product owner approval.
+
+Historical weekly review records must remain unchanged following approval and publication.
+
+The weekly review procedure and historical review index are maintained in [the review directory](reviews/README.md).
+
+The next scheduled weekly review is 20 December 2026.
 
 The GitHub repository and approved project documentation remain the authoritative source of project information.
