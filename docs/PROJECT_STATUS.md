@@ -133,6 +133,22 @@ The hybrid approach was approved for this review. It does not permanently replac
 
 The review recording commit contained documentation changes only. The existing local backend test modifications were preserved.
 
+### Dependency security remediation
+
+- Investigated the critical `cross-spawn` vulnerability identified during the December technical reviews.
+- Confirmed the affected dependency was introduced through the frontend ESLint development dependency tree.
+- Reviewed the proposed remediation using `npm audit fix --dry-run`.
+- Obtained product owner approval before applying the dependency changes.
+- Updated `cross-spawn` from version 7.0.6 to 7.1.2 using `npm audit fix`.
+- Removed the two previously identified extraneous packages: `@types/node` and `undici-types`.
+- Verified that all direct dependency versions remained unchanged.
+- Confirmed that both full and production-only security audits reported zero vulnerabilities.
+- Completed regression verification with no new failures.
+- Reviewed the lockfile changes and committed the remediation as `d10a6f5` (`Fix critical cross-spawn dependency vulnerability`).
+- Pushed the remediation to GitHub and independently verified the published commit.
+
+The remediation changed only `package-lock.json`. The existing uncommitted backend testing exercise was preserved.
+
 ## 4. Verification record
 
 ### Earlier development verification
@@ -324,6 +340,44 @@ Manual runtime verification was used instead.
 
 The precise mechanism responsible for the executable access restrictions remains unconfirmed.
 
+### Post-remediation verification – 14 December 2026
+
+Following the approved dependency security remediation:
+
+| Verification | Result |
+|---|---|
+| `npm audit fix` | Completed successfully; exit code 0 |
+| `npm ls cross-spawn` | Version 7.1.2 |
+| `npm audit` | 0 reported vulnerabilities; exit code 0 |
+| `npm audit --omit=dev` | 0 reported vulnerabilities; exit code 0 |
+| `npm ls --depth=0` | No extraneous packages reported |
+| Direct dependency versions | Unchanged |
+| Frontend linting | Passed; exit code 0 |
+| Frontend production build | Passed; exit code 0 |
+| Backend automated tests | 1 passed, 1 known intentional failure; exit code 1 |
+| Lockfile review | Passed |
+| Git whitespace verification | Passed |
+| GitHub publication | Verified |
+
+The frontend production build transformed 34 modules and produced the same reported bundle sizes as the pre-remediation build.
+
+The backend test failure remained consistent with the established baseline: the health endpoint returned HTTP 200 while the deliberately incorrect assertion expected HTTP 201.
+
+No new regressions were detected by the verification performed.
+
+npm reported installation-script warnings concerning:
+
+- `@swc/core` version 1.15.8.
+- `esbuild` version 0.27.2.
+
+These warnings did not prevent the current frontend production build from succeeding. No additional installation-script permissions were approved.
+
+Clean installation behaviour remains unverified and will be assessed separately.
+
+The security remediation was committed and pushed as `d10a6f5`.
+
+Zero reported vulnerabilities represents the audit result at the time of verification and does not guarantee the absence of all security vulnerabilities.
+
 ### Verification limitations
 
 - A clean installation using `npm ci` has not yet been verified under the current development environment.
@@ -340,12 +394,13 @@ Verification results must be repeated where appropriate before milestone accepta
 
 ### Dependency security and reproducibility
 
-- Assess the smallest appropriate remediation for the confirmed critical `cross-spawn` vulnerability.
-- Obtain product owner approval before changing dependencies.
-- Verify the dependency changes, security audit and regression checks following remediation.
-- Investigate the two extraneous installed packages.
+- Continue monitoring dependency security through regular npm audits and weekly technical reviews.
 - Verify a clean dependency installation using npm 11.20.0.
+- Review npm installation-script warnings concerning SWC and esbuild.
+- Assess installation-script permissions before approving any changes.
 - Verify the documented developer setup instructions through a controlled clean installation.
+
+The previously reported critical `cross-spawn` vulnerability and the two extraneous installed packages were resolved through the approved remediation committed as `d10a6f5`.
 
 ### Backend testing
 
@@ -400,10 +455,11 @@ Any permanent change to the weekly review procedure requires product owner appro
 
 | Risk or issue | Current assessment |
 |---|---|
-| Critical `cross-spawn` vulnerability | Confirmed; high-priority remediation required |
+| Critical `cross-spawn` vulnerability | Resolved in commit `d10a6f5`; subsequent audits reported zero vulnerabilities |
 | Backend working-tree test failure | Known deliberate assertion; exercise remains incomplete |
 | Clean dependency installation | Not verified |
-| Extraneous installed packages | Confirmed; origin unknown |
+| Extraneous installed packages | Removed during approved dependency remediation |
+| npm installation-script warnings | SWC and esbuild permissions require separate assessment |
 | Backend error handling | Misleading HTTP 400 response confirmed |
 | Backend linting | Not implemented |
 | AI agent execution environment | Restricted; manual verification available |
@@ -411,13 +467,15 @@ Any permanent change to the weekly review procedure requires product owner appro
 
 ### Dependency security
 
-The previously reported critical dependency vulnerability has been confirmed by the latest manual audit.
+The previously confirmed critical `cross-spawn` vulnerability was remediated on 14 December 2026 by updating the affected dependency from version 7.0.6 to 7.1.2.
 
-The affected dependency is within the development dependency tree. The production-only audit reported zero vulnerabilities.
+Both full and production-only npm security audits subsequently reported zero vulnerabilities.
 
-This does not eliminate development-environment security risks or establish that the application is free from all security vulnerabilities.
+The remediation was reviewed, tested, committed and published to GitHub as `d10a6f5`.
 
-Remediation is the next approved development priority.
+Dependency security remains an ongoing maintenance responsibility.
+
+Installation-script warnings and clean dependency installation verification remain outstanding and will be addressed separately.
 
 ### Testing
 
@@ -449,51 +507,48 @@ No real football data provider may be integrated until the necessary permissions
 
 Project health remains AMBER.
 
+The previously confirmed critical dependency vulnerability has been resolved, reducing the immediate development-environment security risk.
+
 No known blocker prevents continued foundation development using mock data.
 
-However, dependency security, testing and reproducibility issues require attention before Milestone 1 can be accepted.
+However, outstanding testing, reproducibility and backend foundation requirements must be addressed before Milestone 1 can be accepted.
 
 ## 7. Next development task
 
-The next development task is to assess and agree the appropriate remediation for the confirmed critical `cross-spawn` vulnerability.
+The next development task is to complete the backend integration testing exercise.
 
-The vulnerability investigation and dependency path verification have already been completed as part of the latest weekly review.
+The dependency security remediation has been completed, verified, committed and published to GitHub.
 
-The next step is to assess the proposed dependency changes before authorising implementation.
+The existing backend test modifications remain uncommitted and must be reviewed and verified independently.
 
 ### Approved development priorities
 
-1. **Dependency security remediation**
-   - Assess the smallest appropriate dependency update.
-   - Review the proposed changes.
-   - Obtain explicit approval before implementation.
-   - Verify the security audit and regression checks following remediation.
-
-2. **Complete the backend integration testing exercise**
+1. **Complete the backend integration testing exercise**
    - Restore the correct HTTP 200 assertion.
    - Review shared test setup and teardown.
    - Review the additional HTTP 404 test.
    - Verify both tests.
    - Commit the approved testing changes separately.
 
-3. **Dependency installation and reproducibility**
-   - Investigate extraneous installed packages.
+2. **Dependency installation and reproducibility**
+   - Review the outstanding npm installation-script warnings.
    - Agree a controlled clean installation procedure.
    - Verify installation and the relevant project checks.
+   - Confirm that the installed dependency tree remains consistent with the approved lockfile.
 
-4. **Strengthen the backend foundation**
+3. **Strengthen the backend foundation**
    - Improve error handling and associated automated tests.
    - Extend configuration validation testing.
    - Establish backend linting.
    - Review environment configuration consistency, logging, server lifecycle and security hardening.
    - Address each issue through a separately agreed development task.
 
-5. **Prepare for PostgreSQL integration**
+4. **Prepare for PostgreSQL integration**
    - Reassess backend foundation readiness.
    - Review PostgreSQL client and migration tooling options.
    - Agree the database integration architecture before implementation.
 
-These priorities establish the order of development work. They do not constitute approval to install dependencies, modify application code or introduce new technologies.
+These priorities establish the order of development work. They do not constitute approval to install dependencies, modify application code, change installation-script permissions or introduce new technologies.
 
 Each task will be reviewed and verified independently.
 
