@@ -20,6 +20,7 @@ This directory holds the permanent record of the weekly technical reviews of the
 | 2026-11-29 | `b403210` | [Review](2026-11-29.md). Initial technical baseline. |
 | 2026-12-06 | `cbed0f5` | [Review](2026-12-06.md). Second weekly technical review. |
 | 2026-12-13 | `e8cab60` | [Review](2026-12-13.md). Third weekly review. Codex static inspection and manual runtime verification. |
+| 2026-12-20 | `584cf33` | [Review](2026-12-20.md). Fourth weekly review. Codex static inspection and manual runtime verification. |
 
 ## Historical note
 
