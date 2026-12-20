@@ -1,6 +1,6 @@
 # Premier League Application – Project Status
 
-**Last updated:** 14 December 2026
+**Last updated:** 20 December 2026
 
 **Current milestone:** 1 – Project foundation
 
@@ -8,9 +8,9 @@
 
 **Overall project health:** AMBER
 
-**Latest weekly review:** 13 December 2026
+**Latest weekly review:** 20 December 2026
 
-**Latest runtime verification:** 14 December 2026
+**Latest runtime verification:** 20 December 2026
 
 ## 1. Current objective
 
@@ -128,7 +128,7 @@ The backend integration testing exercise is complete. No application code or dep
 
 The hybrid approach was approved for this review. It does not permanently replace the existing documented review procedure.
 
-### Latest weekly review
+### Weekly review - 13 December 2026
 
 - Completed the project management review for 13 December 2026.
 - Completed independent static inspection using Codex.
@@ -155,6 +155,14 @@ The review recording commit contained documentation changes only. The existing l
 - Pushed the remediation to GitHub and independently verified the published commit.
 
 The remediation changed only `package-lock.json`. The existing uncommitted backend testing exercise was preserved.
+
+### Fourth weekly technical review - 20 December 2026
+
+- Completed the management review and independent Codex static inspection of `584cf33`.
+- The product owner performed manual runtime verification and approved the assessment and development priorities.
+- Published [the approved review](reviews/2026-12-20.md) and updated review index to GitHub in commit `f4c6865`.
+
+The hybrid approach remains a temporary workaround for sandbox restrictions. The documented weekly review procedure remains unchanged.
 
 ## 4. Verification record
 
@@ -422,7 +430,27 @@ The current integration tests use shared variables and assume sequential test ex
 
 These results establish that both existing integration tests pass. They do not establish complete backend test coverage.
 
+### Weekly technical review and manual verification – 20 December 2026
+
+All seven planned manual verification stages passed in the Windows development environment. The following results come from the [approved review](reviews/2026-12-20.md). Codex inspected the source separately.
+
+| Stage | Verified evidence | Result |
+|---|---|---|
+| 1. Repository | Clean working tree. HEAD, origin/master and remote master matched `584cf33` with no divergence. | Passed |
+| 2. Environment | Node.js 26.13.1 active under NVM and npm 11.20.0. | Passed |
+| 3. Installed dependencies | `npm ls --depth=0` and `npm ls --all` each exited with code 0. No invalid, extraneous or missing mandatory dependencies reported. `cross-spawn` 7.1.2 remains installed via ESLint. | Passed |
+| 4. Security | `npm audit` and `npm audit --omit=dev` each reported zero known vulnerabilities, exit code 0. | Passed |
+| 5. Backend tests | `npm test --workspace=backend` covered health and unknown routes. 2 passed, 0 failed, 0 skipped in 326.4084 ms, exit code 0. | Passed |
+| 6. Frontend lint and build | `npm run lint` reported no errors or warnings, exit code 0. `npm run build` exited with code 0. Vite 7.3.8 transformed 34 modules in 630 ms. | Passed |
+| 7. Startup and final Git checks | Vite started on port 5173 and Express on port 3000. Direct and proxied health requests both returned HTTP 200 with the expected JSON. HEAD remained unchanged, the tree was clean and diff checks produced no output. | Passed |
+
+Both health responses contained `{"status":"ok","message":"Premier League API is running"}`. This verifies the development proxy. React football data integration remains outstanding.
+
+The backend watcher reported a change to `env.js` and restarted for an unknown reason. Final repository checks found no tracked changes.
+
 ### Verification limitations
+
+- The 20 December checks used existing dependencies. Installation-script behaviour and occupied-port failure were untested. Malformed JSON and invalid-port results remain historical evidence from 14 December.
 
 - A clean installation using `npm ci` has not yet been verified under the current development environment.
 - The functionality of previously installed global npm packages remains unverified.
@@ -439,8 +467,8 @@ Verification results must be repeated where appropriate before milestone accepta
 ### Dependency security and reproducibility
 
 - Continue monitoring dependency security through regular npm audits and weekly technical reviews.
-- Verify a clean dependency installation using npm 11.20.0.
-- Review npm installation-script warnings concerning SWC and esbuild.
+- Agree a controlled `npm ci` procedure using npm 11.20.0 and verify the resulting tree against the approved lockfile.
+- Review the 14 December installation-script warnings for `@swc/core` 1.15.8 and `esbuild` 0.27.2.
 - Assess installation-script permissions before approving any changes.
 - Verify the documented developer setup instructions through a controlled clean installation.
 
@@ -458,14 +486,16 @@ The initial backend integration testing exercise has been completed, verified an
 
 ### Backend foundation
 
-- Improve client-facing error messages, particularly the misleading HTTP 400 response.
-- Review error status handling and validation.
+- **Confirmed on 14 December.** Malformed JSON correctly returned HTTP 400 but the message `Internal server error` misled clients. Provide a clear client error message.
+- **Static findings.** The Express 5 listen callback ignores errors and may log success after a bind failure. Reproduce with an occupied port before correction and check the log and process exit code. Existing tests bypass `server.js`.
+- The error middleware trusts `err.status` without checking type or range. Define valid error statuses, fall back to HTTP 500 for unexpected failures and test invalid error metadata.
+- Unconditional stack logging could include request data. No sensitive disclosure was established. Agree log levels and redaction for client and internal errors.
+- **Configuration policy.** Decide whether ports must use decimal digits only. Numeric conversion also accepts hexadecimal and scientific notation. Test defaults, boundaries and alternative formats.
+- **Future work.** Review graceful shutdown and lifecycle management for future database connections.
 - Establish backend ESLint configuration.
 - Extend the root lint command to cover both workspaces.
 - Clarify and standardise environment file location and loading behaviour.
 - Review consistency between backend port configuration and the development proxy.
-- Review server startup error handling and graceful shutdown.
-- Review logging requirements and security hardening.
 - Consider removing the `X-Powered-By: Express` response header.
 
 ### Database and football data
@@ -480,7 +510,8 @@ The initial backend integration testing exercise has been completed, verified an
 ### Frontend foundation
 
 - Review the existing fixture date field inconsistency.
-- Review fixture retrieval error handling.
+- Distinguish retrieval failures from empty results. Review request cleanup and protection against stale responses.
+- Validate fixture response structure before rendering and review residual Vite template assets.
 - Review the fixture list heading and its relationship to the displayed mock fixture dates.
 - Establish frontend automated testing.
 - Implement appropriate integration and end-to-end tests.
@@ -489,7 +520,7 @@ The frontend observations originate from static inspection and require appropria
 
 ### Documentation and development tooling
 
-- Reconcile outstanding documentation with approved development environment and testing decisions.
+- Reconcile the project plan and product requirements with approved Node.js, testing and Milestone 1 decisions.
 - Review remaining proposed-status labels where decisions have subsequently been approved.
 - Investigate the AI agent runtime discrepancy and Codex sandbox restrictions.
 - Consider whether the documented weekly review procedure should support alternative agents and hybrid verification.
@@ -505,6 +536,7 @@ Any permanent change to the weekly review procedure requires product owner appro
 | Clean dependency installation | Not verified |
 | Extraneous installed packages | Removed during approved dependency remediation |
 | npm installation-script warnings | SWC and esbuild permissions require separate assessment |
+| Express 5 startup | High-priority static finding. A failed bind may be logged as successful. Controlled reproduction is required before correction. |
 | Backend error handling | Misleading HTTP 400 response confirmed |
 | Backend linting | Not implemented |
 | AI agent execution environment | Restricted; manual verification available |
@@ -514,7 +546,7 @@ Any permanent change to the weekly review procedure requires product owner appro
 
 The previously confirmed critical `cross-spawn` vulnerability was remediated on 14 December 2026 by updating the affected dependency from version 7.0.6 to 7.1.2.
 
-Both full and production-only npm security audits subsequently reported zero vulnerabilities.
+On 20 December 2026, both full and production-only npm audits reported zero known vulnerabilities. These results reflect the advisories available at verification time.
 
 The remediation was reviewed, tested, committed and published to GitHub as `d10a6f5`.
 
@@ -526,7 +558,7 @@ Installation-script warnings and clean dependency installation verification rema
 
 The previously reported backend test failure has been resolved through completion of the deliberate failing-test exercise.
 
-Both existing backend integration tests passed on 14 December 2026, with a process exit code of 0.
+Both existing backend integration tests passed on 14 and 20 December 2026, with a process exit code of 0.
 
 The completed implementation was reviewed, committed and published to GitHub as `e3b9abd`.
 
@@ -554,7 +586,7 @@ No real football data provider may be integrated until the necessary permissions
 
 ### Overall assessment
 
-Project health remains AMBER.
+Project health remains AMBER — improving.
 
 The previously confirmed critical dependency vulnerability has been resolved, reducing the immediate development-environment security risk.
 
@@ -564,7 +596,7 @@ However, outstanding testing, reproducibility and backend foundation requirement
 
 ## 7. Next development task
 
-The next development task is dependency installation and reproducibility.
+The immediate development task remains **Task 04 - Dependency Management & Reproducibility**.
 
 The dependency security remediation and backend integration testing exercise have both been completed, verified, committed and published to GitHub.
 
@@ -572,25 +604,18 @@ The next task will establish whether the project can be installed reliably from 
 
 ### Approved development priorities
 
-1. **Dependency installation and reproducibility**
-   - Review the outstanding npm installation-script warnings.
-   - Agree a controlled clean installation procedure.
-   - Verify installation and the relevant project checks.
-   - Confirm that the installed dependency tree remains consistent with the approved lockfile.
+1. Dependency installation and reproducibility.
+2. Express server startup failure handling.
+3. Backend error handling and automated tests.
+4. Configuration validation, logging and server lifecycle.
+5. Backend ESLint configuration.
+6. PostgreSQL architecture and migration tooling.
+7. Provider-independent mock football data model and API contract.
+8. Documentation and frontend housekeeping.
 
-2. **Strengthen the backend foundation**
-   - Improve error handling and associated automated tests.
-   - Extend configuration validation testing.
-   - Establish backend linting.
-   - Review environment configuration consistency, logging, server lifecycle and security hardening.
-   - Address each issue through a separately agreed development task.
+Agree the installation procedure and script permissions before any clean installation. Reassess backend readiness before PostgreSQL integration.
 
-3. **Prepare for PostgreSQL integration**
-   - Reassess backend foundation readiness.
-   - Review PostgreSQL client and migration tooling options.
-   - Agree the database integration architecture before implementation.
-
-These priorities establish the order of development work. They do not constitute approval to install dependencies, modify application code, change installation-script permissions or introduce new technologies.
+Implementation, dependency changes, installation-script permissions and new technologies each require separate product owner approval.
 
 Each task will be reviewed and verified independently.
 
@@ -612,6 +637,6 @@ Historical weekly review records must remain unchanged following approval and pu
 
 The weekly review procedure and historical review index are maintained in [the review directory](reviews/README.md).
 
-The next scheduled weekly review is 20 December 2026.
+The next scheduled weekly review is 27 December 2026.
 
 The GitHub repository and approved project documentation remain the authoritative source of project information.
