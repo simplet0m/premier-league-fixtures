@@ -1,16 +1,16 @@
 # Premier League Application – Project Status
 
-**Last updated:** 20 December 2026
+**Last updated:** 27 December 2026
 
 **Current milestone:** 1 – Project foundation
 
 **Status:** In progress
 
-**Overall project health:** AMBER
+**Overall project health:** AMBER — Stable
 
-**Latest weekly review:** 20 December 2026
+**Latest weekly review:** 27 December 2026
 
-**Latest runtime verification:** 20 December 2026
+**Latest runtime verification:** 27 December 2026
 
 ## 1. Current objective
 
@@ -163,6 +163,16 @@ The remediation changed only `package-lock.json`. The existing uncommitted backe
 - Published [the approved review](reviews/2026-12-20.md) and updated review index to GitHub in commit `f4c6865`.
 
 The hybrid approach remains a temporary workaround for sandbox restrictions. The documented weekly review procedure remains unchanged.
+
+### Fifth weekly technical review – 27 December 2026
+
+- Claude completed the independent technical inspection and runtime verification of `e8bf3f7`.
+- ChatGPT reviewed the supporting evidence appendix, and the product owner approved the review.
+- Published [the approved review](reviews/2026-12-27.md) and updated review index in commit `93e8b14` (`Record weekly project review for 2026-12-27`).
+- Independently verified the publication through GitHub.
+- No application, configuration or dependency changes had been made since the previous published status revision.
+
+Claude's agent environment defaulted to Node.js 24.22.1. A temporary PATH adjustment, limited to each verification command, successfully selected the NVM-managed Node.js 26.13.1 and npm 11.20.0. This was accepted as a workaround for this review only. It is not a permanent change to the weekly review procedure.
 
 ## 4. Verification record
 
@@ -448,11 +458,51 @@ Both health responses contained `{"status":"ok","message":"Premier League API is
 
 The backend watcher reported a change to `env.js` and restarted for an unknown reason. Final repository checks found no tracked changes.
 
+### Weekly technical review and runtime verification – 27 December 2026
+
+Claude performed the inspection and runtime verification of `e8bf3f7`. The following results come from the [approved review](reviews/2026-12-27.md), including the corrections and qualifications in its supporting evidence appendix.
+
+#### Routine verification
+
+All reported routine checks passed.
+
+| Check | Verified evidence | Result |
+|---|---|---|
+| Environment | Node.js 26.13.1 and npm 11.20.0, selected through the temporary PATH adjustment. | Passed |
+| Repository | Clean working tree. HEAD, origin/master and remote master matched `e8bf3f7` with no divergence. | Passed |
+| Installed dependencies | `npm ls --depth=0` and `npm ls --all` each exited with code 0. No invalid, extraneous or missing mandatory dependencies reported. | Passed |
+| Dependency metadata | Installed versions and recorded integrity values were consistent with `package-lock.json`. | Passed |
+| Security audits | `npm audit` and `npm audit --omit=dev` each reported zero known vulnerabilities, exit code 0. | Passed |
+| Registry signatures | `npm audit signatures` verified registry signatures for 313 packages and attestations for 56, exit code 0. | Passed |
+| Backend tests | `npm test --workspace=backend`: 2 passed, 0 failed, exit code 0. | Passed |
+| Frontend linting | `npm run lint` reported no errors or warnings, exit code 0. | Passed |
+| Frontend production build | `npm run build` exited with code 0. Vite 7.3.8 transformed 34 modules. | Passed |
+| Application startup | Express started on port 3000 and Vite on port 5173. | Passed |
+| Health requests | Direct and proxied requests both returned HTTP 200 with the expected JSON. | Passed |
+| Final repository state | Working tree clean and HEAD unchanged. | Passed |
+
+#### Defects and behaviour reproduced during investigation
+
+These controlled checks were separate from the routine verification. They used one-off scripts and are not automated tests.
+
+| Investigation | Observed behaviour | Assessment |
+|---|---|---|
+| R20-01: backend started on an occupied port | Logged `Premier League API listening on port 59284`, then exited with code 0. | Confirmed defect |
+| Malformed JSON request | Returned HTTP 400 with the misleading message `Internal server error`. | Confirmed defect |
+| Alternative port formats | Accepted `0x1F90` as 8080, `1e3` as 1000 and `" 3000 "` as 3000. | Policy decision required |
+
+The occupied-port reproduction was performed once. The review's supporting evidence appendix records the procedure and process cleanup.
+
 ### Verification limitations
 
 - The 20 December checks used existing dependencies. Installation-script behaviour and occupied-port failure were untested. Malformed JSON and invalid-port results remain historical evidence from 14 December.
-
-- A clean installation using `npm ci` has not yet been verified under the current development environment.
+- The 27 December checks also used existing dependencies. They newly reproduced the occupied-port failure, malformed JSON response and port validation behaviour.
+- A clean installation using `npm ci` remains unverified under the current development environment.
+- Installation-script execution during a clean installation remains unverified.
+- Installed file contents were not cryptographically verified. The metadata comparison and registry signature checks would not detect files changed after installation.
+- ChatGPT assessed Claude's reported evidence for the 27 December review rather than independently executing the commands.
+- Codex has not been retested.
+- Successful development proxy requests do not establish React football data integration.
 - The functionality of previously installed global npm packages remains unverified.
 - Backend linting has not yet been established.
 - Frontend automated tests have not yet been implemented.
@@ -468,9 +518,16 @@ Verification results must be repeated where appropriate before milestone accepta
 
 - Continue monitoring dependency security through regular npm audits and weekly technical reviews.
 - Agree a controlled `npm ci` procedure using npm 11.20.0 and verify the resulting tree against the approved lockfile.
-- Review the 14 December installation-script warnings for `@swc/core` 1.15.8 and `esbuild` 0.27.2.
-- Assess installation-script permissions before approving any changes.
-- Verify the documented developer setup instructions through a controlled clean installation.
+- Obtain product owner approval for the proposed installation exercise in a separate clone, then use it to verify the documented developer setup instructions.
+- Decide installation-script permissions for `@swc/core` 1.15.8 and `esbuild` 0.27.2 before approving any changes.
+- Consider enforcing the Node.js version requirement through `engine-strict` as part of Task 04, subject to approval.
+
+The installation-script warnings reported on 14 December have been investigated:
+
+- Both scripts remain unreviewed under npm's approval mechanism. In npm 11.20.0 this mechanism is advisory, so the scripts still run by default. npm's documentation states that a future release will block unreviewed scripts.
+- **`@swc/core`:** if its native binary cannot be loaded, the script attempts to install `@swc/wasm` as a fallback.
+- **`esbuild`:** the script attempts to obtain a replacement only if the platform binary package is missing, first through npm and then by direct download from the npm registry. If the binary is present but fails its version check, installation fails.
+- **Security consideration:** the inspected `esbuild` direct-download code showed no integrity check. This is a last-resort fallback and is not evidence of a compromise.
 
 The previously reported critical `cross-spawn` vulnerability and the two extraneous installed packages were resolved through the approved remediation committed as `d10a6f5`.
 
@@ -486,11 +543,11 @@ The initial backend integration testing exercise has been completed, verified an
 
 ### Backend foundation
 
-- **Confirmed on 14 December.** Malformed JSON correctly returned HTTP 400 but the message `Internal server error` misled clients. Provide a clear client error message.
-- **Static findings.** The Express 5 listen callback ignores errors and may log success after a bind failure. Reproduce with an occupied port before correction and check the log and process exit code. Existing tests bypass `server.js`.
-- The error middleware trusts `err.status` without checking type or range. Define valid error statuses, fall back to HTTP 500 for unexpected failures and test invalid error metadata.
+- **Confirmed on 14 December and reproduced on 27 December.** Malformed JSON correctly returned HTTP 400 but the message `Internal server error` misled clients. Provide a clear client error message.
+- **Confirmed defect R20-01, reproduced on 27 December.** The Express 5 listen callback ignores errors. With its port occupied, the backend logged a misleading success message and exited with code 0. Correction and automated regression coverage remain outstanding. Existing tests bypass `server.js`.
+- **Static finding.** The error middleware trusts `err.status` without checking type or range. Define valid error statuses, fall back to HTTP 500 for unexpected failures and test invalid error metadata.
 - Unconditional stack logging could include request data. No sensitive disclosure was established. Agree log levels and redaction for client and internal errors.
-- **Configuration policy.** Decide whether ports must use decimal digits only. Numeric conversion also accepts hexadecimal and scientific notation. Test defaults, boundaries and alternative formats.
+- **Configuration policy.** Decide whether ports must use decimal digits only. The 27 December checks confirmed that hexadecimal, scientific notation and surrounding spaces are accepted. Test defaults, boundaries and alternative formats.
 - **Future work.** Review graceful shutdown and lifecycle management for future database connections.
 - Establish backend ESLint configuration.
 - Extend the root lint command to cover both workspaces.
@@ -522,8 +579,9 @@ The frontend observations originate from static inspection and require appropria
 
 - Reconcile the project plan and product requirements with approved Node.js, testing and Milestone 1 decisions.
 - Review remaining proposed-status labels where decisions have subsequently been approved.
-- Investigate the AI agent runtime discrepancy and Codex sandbox restrictions.
+- Establish a lasting solution for the AI agent runtime discrepancy and retest the Codex sandbox restrictions.
 - Consider whether the documented weekly review procedure should support alternative agents and hybrid verification.
+- **Low-priority housekeeping.** Review the old Git-ignored build output in the root `dist/` directory. Current builds use `frontend/dist/`.
 
 Any permanent change to the weekly review procedure requires product owner approval.
 
@@ -533,36 +591,38 @@ Any permanent change to the weekly review procedure requires product owner appro
 |---|---|
 | Critical `cross-spawn` vulnerability | Resolved in commit `d10a6f5`; subsequent audits reported zero vulnerabilities |
 | Backend automated test coverage | Both existing tests pass; additional configuration and error-handling coverage remains outstanding |
-| Clean dependency installation | Not verified |
+| Dependency reproducibility | Clean installation not verified. Installed dependency metadata is consistent with the lockfile; file contents were not cryptographically verified. |
 | Extraneous installed packages | Removed during approved dependency remediation |
-| npm installation-script warnings | SWC and esbuild permissions require separate assessment |
-| Express 5 startup | High-priority static finding. A failed bind may be logged as successful. Controlled reproduction is required before correction. |
+| Installation-script permissions | SWC and esbuild script behaviour investigated. Execution and approval decisions remain outstanding. |
+| Express 5 startup (R20-01) | High-priority confirmed defect. A failed bind is logged as successful and exits with code 0. Correction and regression coverage outstanding. |
 | Backend error handling | Misleading HTTP 400 response confirmed |
 | Backend linting | Not implemented |
-| AI agent execution environment | Restricted; manual verification available |
+| AI agent execution environment | Partially resolved. Claude completed verification using a temporary PATH adjustment; Codex not retested. |
 | Football data licensing | Unresolved; real provider integration prohibited |
 
 ### Dependency security
 
 The previously confirmed critical `cross-spawn` vulnerability was remediated on 14 December 2026 by updating the affected dependency from version 7.0.6 to 7.1.2.
 
-On 20 December 2026, both full and production-only npm audits reported zero known vulnerabilities. These results reflect the advisories available at verification time.
+On 20 and 27 December 2026, both full and production-only npm audits reported zero known vulnerabilities. These results reflect the advisories available at verification time.
+
+On 27 December 2026, registry signatures were verified for 313 packages. This verifies registry metadata, not the contents of installed files.
 
 The remediation was reviewed, tested, committed and published to GitHub as `d10a6f5`.
 
 Dependency security remains an ongoing maintenance responsibility.
 
-Installation-script warnings and clean dependency installation verification remain outstanding and will be addressed separately.
+Installation-script approval decisions and clean dependency installation verification remain outstanding and will be addressed within Task 04.
 
 ### Testing
 
 The previously reported backend test failure has been resolved through completion of the deliberate failing-test exercise.
 
-Both existing backend integration tests passed on 14 and 20 December 2026, with a process exit code of 0.
+Both existing backend integration tests passed on 14, 20 and 27 December 2026, with a process exit code of 0.
 
 The completed implementation was reviewed, committed and published to GitHub as `e3b9abd`.
 
-Automated testing of environment configuration, malformed JSON handling and unexpected server errors remains outstanding.
+Automated testing of startup failure, environment configuration, malformed JSON handling and unexpected server errors remains outstanding.
 
 The broader Milestone 1 testing and verification acceptance criterion remains partially satisfied.
 
@@ -570,7 +630,9 @@ The broader Milestone 1 testing and verification acceptance criterion remains pa
 
 JetBrains AI usage limitations have affected access to the previously used agents.
 
-Codex provides an alternative for read-only source inspection, but its current sandbox restrictions prevent complete independent runtime verification.
+Claude completed the 27 December runtime verification. Its environment defaults to Node.js 24.22.1, so a temporary PATH adjustment was used to select the project's required versions. The workaround was accepted for that review only, and the underlying discrepancy remains unresolved.
+
+Codex provides an alternative for read-only source inspection, but its previously observed sandbox restrictions prevented complete independent runtime verification. Codex has not been retested.
 
 Manual development and verification can continue.
 
@@ -586,9 +648,11 @@ No real football data provider may be integrated until the necessary permissions
 
 ### Overall assessment
 
-Project health remains AMBER — improving.
+Project health is AMBER — Stable.
 
 The previously confirmed critical dependency vulnerability has been resolved, reducing the immediate development-environment security risk.
+
+The Express startup failure is now a confirmed defect awaiting correction.
 
 No known blocker prevents continued foundation development using mock data.
 
@@ -613,7 +677,7 @@ The next task will establish whether the project can be installed reliably from 
 7. Provider-independent mock football data model and API contract.
 8. Documentation and frontend housekeeping.
 
-Agree the installation procedure and script permissions before any clean installation. Reassess backend readiness before PostgreSQL integration.
+The separate-clone installation procedure, installation-script permissions and `engine-strict` configuration each require separate product owner approval. Agree the procedure and script permissions before any clean installation. Reassess backend readiness before PostgreSQL integration.
 
 Implementation, dependency changes, installation-script permissions and new technologies each require separate product owner approval.
 
@@ -637,6 +701,6 @@ Historical weekly review records must remain unchanged following approval and pu
 
 The weekly review procedure and historical review index are maintained in [the review directory](reviews/README.md).
 
-The next scheduled weekly review is 27 December 2026.
+The next scheduled weekly review is 3 January 2027.
 
 The GitHub repository and approved project documentation remain the authoritative source of project information.
